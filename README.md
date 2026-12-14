@@ -5,6 +5,28 @@
 > 这是一个模板仓库：**你只需要 Fork、添加一个 Secret、手动跑一次**，不需要改代码。
 
 ---
+教程修改项：
+3. 进入你 Fork 后的仓库，确认根目录有这些文件：
+- vpngate.py（Python 主脚本）
+- requirements.txt（依赖文件，内容应为 requests）
+- .github/workflows/vpngate.yml（工作流文件）
+
+
+第四步：修改 vpngate.py 文件（一处）
+在仓库中打开 vpngate.py，点击右上角铅笔图标进入编辑模式。你只需要修改一处：
+
+搜索 `NODES_URL`（大约在代码第 307 行）：
+
+NODES_URL = os.environ.get("NODES_URL", "https://YOUR_GITHUB_USERNAME.github.io/gate/nodes.txt")
+把 YOUR_GITHUB_USERNAME 换成你自己的 GitHub 用户名，例如：
+
+NODES_URL = os.environ.get("NODES_URL", "https://hezhanleiok.github.io/gate/nodes.txt")
+
+重要说明：精简版 vpngate.py 中没有 EDT_UUID 和 EDT_DOMAIN 这两个变量。因为这两个参数属于 edgetunnel 本身，在第二步你已经配置好了。你只需要把 nodes.txt 的 URL 填入 edgetunnel 后台，edgetunnel 会自动用它的 UUID 和域名去生成能用的节点，你完全不用担心无法使用！
+
+修改完成后，点击页面底部的 Commit changes 保存。
+
+
 
 ## 特性
 
